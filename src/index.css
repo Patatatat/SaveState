@@ -1,0 +1,95 @@
+@import "tailwindcss";
+
+:root {
+  --background: #0a0c0f;
+  --foreground: #f3f4f6;
+  --card: #13171e;
+  --card-elevated: #181d26;
+  --card-foreground: #f3f4f6;
+  --popover: #151a22;
+  --popover-foreground: #f3f4f6;
+  --primary: #e0a44e;
+  --primary-foreground: #0b0d10;
+  --secondary: #1d232e;
+  --secondary-foreground: #e5e7eb;
+  --muted: #171c25;
+  --muted-foreground: #8f99aa;
+  --accent: #222936;
+  --accent-foreground: #f3f4f6;
+  --destructive: #d95555;
+  --destructive-foreground: #ffffff;
+  --success: #45b37c;
+  --border: #252c38;
+  --input: #252c38;
+  --ring: #e0a44e;
+  --radius: 0.625rem;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-elevated: var(--card-elevated);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-success: var(--success);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+* {
+  border-color: var(--border);
+}
+
+html {
+  color-scheme: dark;
+}
+
+body {
+  background-color: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+.surface-card {
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.025) 0%, rgba(255, 255, 255, 0) 100%), var(--card);
+  border: 1px solid var(--border);
+  box-shadow: 0 1px 0 rgba(255, 255, 255, 0.03) inset, 0 8px 24px -16px rgba(0, 0, 0, 0.7);
+}
+
+.surface-elevated {
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.03) 0%, rgba(255, 255, 255, 0) 100%), var(--card-elevated);
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  box-shadow: 0 1px 0 rgba(255, 255, 255, 0.04) inset, 0 16px 40px -20px rgba(0, 0, 0, 0.85);
+}
+
+@keyframes highlightPulse {
+  0% {
+    box-shadow: 0 0 0 2px rgba(224, 164, 78, 0.75);
+    background-color: rgba(224, 164, 78, 0.08);
+  }
+  100% {
+    box-shadow: 0 0 0 0 rgba(224, 164, 78, 0);
+    background-color: transparent;
+  }
+}
+
+.session-cited-highlight {
+  animation: highlightPulse 2s ease-out;
+}

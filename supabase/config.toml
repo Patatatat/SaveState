@@ -1,0 +1,4 @@
+project_id = "savestate"
+
+[functions.catch-me-up]
+verify_jwt = true
